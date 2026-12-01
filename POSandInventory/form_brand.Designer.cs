@@ -37,6 +37,7 @@
             btn_save = new Button();
             btn_update = new Button();
             btn_cancel = new Button();
+            lbl_D = new Label();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -138,12 +139,22 @@
             btn_cancel.UseVisualStyleBackColor = false;
             btn_cancel.Click += btn_cancel_Click;
             // 
+            // lbl_D
+            // 
+            lbl_D.AutoSize = true;
+            lbl_D.Location = new Point(537, 143);
+            lbl_D.Name = "lbl_D";
+            lbl_D.Size = new Size(0, 22);
+            lbl_D.TabIndex = 7;
+            lbl_D.Visible = false;
+            // 
             // form_brand
             // 
             AutoScaleDimensions = new SizeF(10F, 22F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(880, 192);
             ControlBox = false;
+            Controls.Add(lbl_D);
             Controls.Add(btn_cancel);
             Controls.Add(btn_update);
             Controls.Add(btn_save);
@@ -171,5 +182,6 @@
         public TextBox tb_brandName;
         public Button btn_save;
         public Button btn_update;
+        public Label lbl_D;
     }
 }

@@ -53,6 +53,7 @@ namespace POSandInventory
                 if (e.RowIndex < 0) return;
 
                 form_brand brandForm = new form_brand(this);
+                brandForm.lbl_D.Text = dgv_brandList.Rows[e.RowIndex].Cells[1].Value?.ToString() ?? "";
                 brandForm.tb_brandName.Text = dgv_brandList.Rows[e.RowIndex].Cells[2].Value?.ToString() ?? "";
                 brandForm.ShowDialog(); 
             }
