@@ -55,7 +55,20 @@ namespace POSandInventory
                 form_brand brandForm = new form_brand(this);
                 brandForm.lbl_D.Text = dgv_brandList.Rows[e.RowIndex].Cells[1].Value?.ToString() ?? "";
                 brandForm.tb_brandName.Text = dgv_brandList.Rows[e.RowIndex].Cells[2].Value?.ToString() ?? "";
-                brandForm.ShowDialog(); 
+                brandForm.ShowDialog();
+            }
+            else if (colName == "Delete")
+            {
+                if (e.RowIndex < 0) return;
+                if (MessageBox.Show("Are you sure you want to delete this brand?", "Deleting Record", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    cn.Open();
+                    cmd = new SqlCommand("DELETE FROM tblBrand WHERE id LIKE '" + dgv_brandList.Rows[e.RowIndex].Cells[1].Value?.ToString() + "'", cn);
+                    cmd.ExecuteNonQuery();
+                    cn.Close();
+                    MessageBox.Show("Brand has been successfully deleted.");
+                    loadBrand();
+                }
             }
         }
     }
