@@ -123,6 +123,7 @@
             btn_update.TabIndex = 5;
             btn_update.Text = "Update";
             btn_update.UseVisualStyleBackColor = false;
+            btn_update.Click += btn_update_Click;
             // 
             // btn_cancel
             // 

@@ -60,5 +60,28 @@ namespace POSandInventory
         {
             this.Close();
         }
+
+        private void btn_update_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (MessageBox.Show("Are you sure you want to update this brand?", "Updating Record", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    cn.Open();
+                    cmd = new SqlCommand("UPDATE tblBrand SET brand=@brand WHERE id LIKE '" + lbl_D.Text + "'", cn);
+                    cmd.Parameters.AddWithValue("@brand", tb_brandName.Text);
+                    cmd.ExecuteNonQuery();
+                    cn.Close();
+                    MessageBox.Show("Brand has been successfully updated.");
+                    clear();
+                    frmlist.loadBrand();
+                    this.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }
